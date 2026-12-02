@@ -17,7 +17,7 @@ export default function Privacy() {
           <p className="text-sm text-gray-500 mb-8">Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
 
           <p>
-            Reacly ("us", "we", or "our") operates the Reacly website and feedback widget. This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.
+            Reacly (&quot;us&quot;, &quot;we&quot;, or &quot;our&quot;) operates the Reacly website and feedback widget. This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.
           </p>
 
           <h2 className="text-2xl font-semibold text-gray-900 mt-12 mb-4">1. Information Collection And Use</h2>
@@ -48,7 +48,7 @@ export default function Privacy() {
 
           <h2 className="text-2xl font-semibold text-gray-900 mt-12 mb-4">4. Third-Party Service Providers</h2>
           <p>
-            We may employ third party companies and individuals to facilitate our Service ("Service Providers"), to provide the Service on our behalf, to perform Service-related services or to assist us in analyzing how our Service is used.
+            We may employ third party companies and individuals to facilitate our Service (&quot;Service Providers&quot;), to provide the Service on our behalf, to perform Service-related services or to assist us in analyzing how our Service is used.
           </p>
           <ul className="list-disc pl-6 mb-4">
             <li><strong>Analytics:</strong> We use PostHog to track website usage, pageviews, and interactions to improve our user experience. PostHog may use cookies and similar tracking technologies.</li>

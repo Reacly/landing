@@ -37,7 +37,7 @@ export default function Terms() {
 
           <h2 className="text-2xl font-semibold text-gray-900 mt-12 mb-4">4. Subscriptions and Payments</h2>
           <p>
-            Some parts of the Service are billed on a subscription basis. You will be billed in advance on a recurring and periodic basis. Payment processing is handled by our third-party provider, Dodo Payments. By providing payment information, you authorize us and our payment processor to charge all subscription fees incurred through your account.
+            Some parts of the Service are billed on a subscription basis. You will be billed in advance on a recurring and periodic basis. Payment processing is handled by our third-party provider, Dodo Payments. By providing payment information, you authorize us and our payment processor to charge all subscription fees incurred through your account. The founding lifetime deal is a single one-time payment and is not billed again. Refunds are governed by our <a href="/refunds">Refund Policy</a>.
           </p>
 
           <h2 className="text-2xl font-semibold text-gray-900 mt-12 mb-4">5. Intellectual Property</h2>

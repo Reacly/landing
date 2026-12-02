@@ -15,7 +15,15 @@ export default function PricingFaq() {
     },
     {
       question: "What happens if I exceed my monthly feedback limit?",
-      answer: "We won't cut you off immediately. If you consistently exceed your plan's limits, we'll reach out to discuss upgrading to a tier that better suits your traffic volume."
+      answer: "Only the Free plan has a limit (50 responses a month). After that, new responses pause until next month, and your dashboard shows how many visitors tried to answer. Starter has no limit."
+    },
+    {
+      question: "Can I use Reacly on more than one website?",
+      answer: "Yes. Every plan includes one website, and extra sites are $6/month each with their own weekly AI audit. Email hello@reacly.io and I'll set them up for you."
+    },
+    {
+      question: "How does the founding lifetime deal work?",
+      answer: "You pay $49 once and keep Starter forever, including the weekly AI digest and exit-intent survey. It's limited to the first 50 founders, and it ends when those spots are gone."
     }
   ];
 

@@ -9,48 +9,39 @@ export default function Pricing() {
   const plans = [
     {
       "name": "Free",
+      "tagline": "See what's stopping visitors",
       "price": "$0",
       "period": "forever",
       "features": [
-        "1 website",
-        "50 responses / month",
-        "Insights & trends",
-        "Branded widget"
+        "1 website, 50 responses a month",
+        "One-tap reasons on every low rating",
+        "Weekly AI email with your top fix",
+        "1 full AI audit (all fixes)",
+        "“Did it work?” before/after check",
+        "Side tab or floating button",
+        "Your own questions",
+        "Small “Powered by Reacly” badge"
       ],
       "cta": "Get started",
       "highlight": false
     },
     {
       "name": "Starter",
-      "price": "$7",
+      "tagline": "Fix what's costing you sign-ups",
+      "price": "$9",
       "period": "per month",
       "features": [
-        "1 website",
+        "Everything in Free",
         "Unlimited responses",
-        "Insights & trends",
-        "Custom questions",
-        "Remove branding",
-        "Full history"
+        "Weekly AI email with all 3 fixes",
+        "Run an AI audit any time",
+        "Exit-intent on desktop and phones",
+        "Inline bar placement",
+        "Extra fields: email, NPS, effort, multiple choice",
+        "No badge, plus CSV export"
       ],
       "cta": "Get started",
       "highlight": true
-    },
-    {
-      "name": "Pro",
-      "price": "$15",
-      "period": "per month",
-      "features": [
-        "Up to 5 websites",
-        "Unlimited responses",
-        "Insights & trends",
-        "Custom questions",
-        "Remove branding",
-        "Full history",
-        "AI Digest",
-        "Slack notifications"
-      ],
-      "cta": "Get started",
-      "highlight": false
     }
   ];
 
@@ -65,10 +56,10 @@ export default function Pricing() {
           className="text-center mb-16"
         >
           <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4 tracking-tight">Simple, honest pricing</h2>
-          <p className="text-xl text-gray-600">Start for free. Upgrade when you need more power.</p>
+          <p className="text-xl text-gray-600">Start free, with a real AI audit included. Upgrade when you want every fix, every week.</p>
         </motion.div>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto items-stretch">
           {plans.map((plan, index) => (
             <motion.div 
               key={index} 
@@ -84,12 +75,13 @@ export default function Pricing() {
             >
               {plan.highlight && (
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-emerald-500 text-white text-xs font-bold uppercase tracking-wider py-1 px-3 rounded-full">
-                  Most popular
+                  Recommended
                 </div>
               )}
               
               <div className="mb-8">
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">{plan.name}</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-1">{plan.name}</h3>
+                <p className="text-sm font-medium text-gray-500 mb-4 h-5">{plan.tagline}</p>
                 <div className="flex items-baseline gap-2">
                   <span className="text-4xl font-bold text-gray-900 tracking-tight">{plan.price}</span>
                   <span className="text-gray-500 font-medium text-sm">{plan.period}</span>
@@ -122,15 +114,41 @@ export default function Pricing() {
           ))}
         </div>
         
-        <motion.p 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.6 }}
-          className="text-center text-sm font-medium text-gray-500 mt-12"
+          transition={{ duration: 0.5, delay: 0.5 }}
+          className="max-w-3xl mx-auto mt-14 rounded-xl border border-dashed border-emerald-300 bg-emerald-50/60 p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-6"
         >
-          Cancel or change your plan at any time.
-        </motion.p>
+          <div className="flex-1">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-700 mb-2">Founding lifetime deal</p>
+            <h3 className="text-xl font-bold text-gray-900 mb-1">
+              Starter forever for <span className="text-emerald-600">$49 once</span>
+            </h3>
+            <p className="text-sm text-gray-600">
+              Only for the first 50 founders. No monthly bill, and I&apos;ll help you set it up myself. Pick it on the upgrade page after you sign up.
+            </p>
+          </div>
+          <Link
+            href={`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/sign-up`}
+            onClick={() => posthog?.capture('clicked_get_started', { location: 'pricing', plan: 'Lifetime' })}
+            className="shrink-0 bg-gray-900 hover:bg-gray-800 text-white px-6 py-3 rounded-lg font-medium transition-all active:scale-95 text-center"
+          >
+            Claim a founding spot
+          </Link>
+        </motion.div>
+
+        <p className="text-center text-sm text-gray-500 mt-8">
+          Every plan includes one website. Need more? Extra sites are $6/month each:{' '}
+          <a href="mailto:hello@reacly.io?subject=More%20sites%20on%20Reacly" className="font-medium text-emerald-700 hover:underline">
+            email hello@reacly.io
+          </a>{' '}
+          and I&apos;ll set them up for you.
+        </p>
+        <p className="text-center text-sm font-medium text-gray-500 mt-2">
+          Cancel or change your monthly plan at any time.
+        </p>
       </div>
     </section>
   );

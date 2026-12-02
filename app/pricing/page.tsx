@@ -6,7 +6,7 @@ import PricingFaq from './PricingFaq';
 
 export const metadata: Metadata = {
   title: 'Pricing',
-  description: 'Simple, transparent pricing for Reacly.',
+  description: 'Reacly pricing: a free plan with a real AI audit, Starter at $9/month for every fix every week, or $49 once for the first 50 founders.',
 };
 
 export default function PricingPage() {
