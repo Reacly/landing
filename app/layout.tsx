@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
 import { PostHogProvider } from './providers';
 
@@ -8,11 +9,11 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 export const metadata: Metadata = {
   metadataBase: new URL('https://reacly.io'),
   title: {
-    default: 'Reacly | The Best Website Feedback Widget',
+    default: "Reacly | Find Out Why Visitors Leave, and the Copy to Fix It",
     template: '%s | Reacly'
   },
-  description: 'Reacly is a powerful website feedback widget. Collect user feedback, identify UX issues, and improve your product with a simple on-page feedback form.',
-  keywords: ['website feedback widget', 'user feedback software', 'on-page feedback form', 'visual feedback tool for websites', 'collect user feedback on website', 'feedback widget for SaaS'],
+  description: 'Reacly asks leaving visitors why they hesitated, in one tap, then its AI reads your live page and emails the exact copy to change. Under 7 KB, no cookies, free plan.',
+  keywords: ['why visitors leave', "why visitors don't sign up", 'landing page conversion', 'exit intent survey', 'AI landing page audit', 'conversion copy fixes', 'website feedback widget', 'Hotjar alternative', 'Microsoft Clarity alternative'],
   authors: [{ name: 'Reacly' }],
   creator: 'Reacly',
   openGraph: {
@@ -20,8 +21,8 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://reacly.io',
     siteName: 'Reacly',
-    title: 'Reacly | The Best Website Feedback Widget',
-    description: 'Reacly is a powerful website feedback widget. Collect user feedback, identify UX issues, and improve your product.',
+    title: "Reacly | Find Out Why Visitors Leave, and the Copy to Fix It",
+    description: 'Visitors tap why they hesitated. Reacly reads your live page and emails the exact copy to fix it, then shows if it worked.',
     images: [
       {
         url: 'https://reacly.io/og-image.jpg',
@@ -33,8 +34,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Reacly | The Best Website Feedback Widget',
-    description: 'Reacly is a powerful website feedback widget. Collect user feedback, identify UX issues, and improve your product.',
+    title: "Reacly | Find Out Why Visitors Leave, and the Copy to Fix It",
+    description: 'Visitors tap why they hesitated. Reacly reads your live page and emails the exact copy to fix it, then shows if it worked.',
     creator: '@reacly',
     images: ['https://reacly.io/og-image.jpg'],
   },
@@ -65,7 +66,7 @@ const jsonLd = {
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Any',
   url: 'https://reacly.io',
-  description: 'Reacly is a powerful website feedback widget. Collect user feedback, identify UX issues, and improve your product with a simple on-page feedback form.',
+  description: 'Reacly asks leaving visitors why they hesitated, in one tap, then its AI reads your live page and emails the exact copy to change. Under 7 KB, no cookies, free plan.',
   offers: {
     '@type': 'Offer',
     price: '0',
@@ -89,6 +90,11 @@ export default function RootLayout({
       <body className="antialiased bg-white text-gray-900 font-sans selection:bg-emerald-100 selection:text-emerald-900 min-h-screen flex flex-col" suppressHydrationWarning>
         <PostHogProvider>
           {children}
+          <Script
+            src={`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/widget.js`}
+            data-site="a1a09c5f-c6b0-4064-953b-872fa4e67750"
+            strategy="afterInteractive"
+          />
         </PostHogProvider>
       </body>
     </html>

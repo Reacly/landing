@@ -16,16 +16,27 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
-          <div className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2" aria-label="Reacly home">
             <div className="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center">
               <div className="w-4 h-4 bg-emerald-500 rounded-[4px]"></div>
             </div>
             <span className="font-semibold text-xl text-gray-900 tracking-tight">Reacly</span>
-          </div>
+          </Link>
           <div className="flex items-center gap-6">
-            <Link href="/pricing" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors hidden sm:block">
-              Pricing
-            </Link>
+            {[
+              { href: '/#how-it-works', label: 'How it works' },
+              { href: '/#compare', label: 'Compare' },
+              { href: '/pricing', label: 'Pricing' },
+              { href: '/#faq', label: 'FAQ' },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors ${item.label === 'Pricing' ? 'hidden sm:block' : 'hidden md:block'}`}
+              >
+                {item.label}
+              </Link>
+            ))}
             <Link 
               href={`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/sign-up`} 
               onClick={() => posthog?.capture('clicked_get_started', { location: 'navbar' })}

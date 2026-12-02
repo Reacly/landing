@@ -25,6 +25,7 @@ export default function Footer() {
         <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-6 gap-y-2 mt-6 md:mt-0">
           <Link href="/privacy" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">Privacy Policy</Link>
           <Link href="/terms" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">Terms of Service</Link>
+          <Link href="/refunds" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">Refund Policy</Link>
         </div>
       </div>
     </motion.footer>

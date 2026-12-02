@@ -21,9 +21,9 @@ export default function Waitlist() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-3xl font-bold text-gray-900 mb-4 tracking-tight">Ready to get started?</h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-4 tracking-tight">Find out what&apos;s stopping your visitors this week</h2>
           <p className="text-lg text-gray-600 mb-10 max-w-xl mx-auto">
-            Sign up today and start collecting feedback from your users.
+            Free plan, no card. Paste one line, and once 5 visitors answer, your first AI audit tells you exactly what to change.
           </p>
           
           <div className="flex justify-center mb-4 relative z-10">
