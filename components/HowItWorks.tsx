@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
+import { APP_URL } from '@/lib/site';
 
 export default function HowItWorks() {
   const steps = [
@@ -10,7 +11,7 @@ export default function HowItWorks() {
       description: 'Add one script tag to your site, or let us do it for you. Works on Webflow, Framer, WordPress, Shopify and plain HTML.',
       visual: (
         <div className="bg-gray-900 rounded-lg p-4 font-mono text-sm text-gray-300 overflow-hidden text-nowrap group-hover:-translate-y-1 transition-transform duration-300 shadow-md">
-          <span className="text-pink-400">&lt;script</span> <span className="text-blue-300">src=</span><span className="text-green-300">&quot;https://reacly.io/widget.js&quot;</span> <span className="text-blue-300">data-site=</span><span className="text-green-300">&quot;your-id&quot;</span><span className="text-pink-400">&gt;&lt;/script&gt;</span>
+          <span className="text-pink-400">&lt;script</span> <span className="text-blue-300">src=</span><span className="text-green-300">&quot;{APP_URL}/widget.js&quot;</span> <span className="text-blue-300">data-site=</span><span className="text-green-300">&quot;your-id&quot;</span><span className="text-pink-400">&gt;&lt;/script&gt;</span>
         </div>
       )
     },

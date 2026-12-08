@@ -3,6 +3,7 @@
 import { motion } from 'motion/react';
 import Link from 'next/link';
 import { usePostHog } from 'posthog-js/react';
+import { SIGN_UP_URL, SUPPORT_EMAIL, EXTRA_SITES_MAILTO } from '@/lib/site';
 
 export default function Pricing() {
   const posthog = usePostHog();
@@ -100,7 +101,7 @@ export default function Pricing() {
               </ul>
               
               <Link 
-                href={`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/sign-up`}
+                href={SIGN_UP_URL}
                 onClick={() => posthog?.capture('clicked_get_started', { location: 'pricing', plan: plan.name })}
                 className={`w-full py-3 px-4 rounded-lg font-medium transition-all active:scale-95 text-center block ${
                   plan.highlight 
@@ -131,7 +132,7 @@ export default function Pricing() {
             </p>
           </div>
           <Link
-            href={`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/sign-up`}
+            href={SIGN_UP_URL}
             onClick={() => posthog?.capture('clicked_get_started', { location: 'pricing', plan: 'Lifetime' })}
             className="shrink-0 bg-gray-900 hover:bg-gray-800 text-white px-6 py-3 rounded-lg font-medium transition-all active:scale-95 text-center"
           >
@@ -141,8 +142,8 @@ export default function Pricing() {
 
         <p className="text-center text-sm text-gray-500 mt-8">
           Every plan includes one website. Need more? Extra sites are $6/month each:{' '}
-          <a href="mailto:hello@reacly.io?subject=More%20sites%20on%20Reacly" className="font-medium text-emerald-700 hover:underline">
-            email hello@reacly.io
+          <a href={EXTRA_SITES_MAILTO} className="font-medium text-emerald-700 hover:underline">
+            email {SUPPORT_EMAIL}
           </a>{' '}
           and I&apos;ll set them up for you.
         </p>

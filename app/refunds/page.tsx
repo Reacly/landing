@@ -1,6 +1,7 @@
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Metadata } from 'next';
+import { SUPPORT_EMAIL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Refund Policy',
@@ -34,7 +35,7 @@ export default function Refunds() {
 
           <h2 className="text-2xl font-semibold text-gray-900 mt-12 mb-4">3. How to request a refund</h2>
           <p>
-            Email <strong>hello@reacly.io</strong> from the address on your account and tell us which plan you bought. We reply within 2 business days. Payments are processed by our payment partner, Dodo Payments, so approved refunds go back to your original payment method, and your bank may take 5 to 10 business days to show it.
+            Email <strong>{SUPPORT_EMAIL}</strong> from the address on your account and tell us which plan you bought. We reply within 2 business days. Payments are processed by our payment partner, Dodo Payments, so approved refunds go back to your original payment method, and your bank may take 5 to 10 business days to show it.
           </p>
 
           <h2 className="text-2xl font-semibold text-gray-900 mt-12 mb-4">4. Cancelling</h2>
@@ -44,7 +45,7 @@ export default function Refunds() {
 
           <h2 className="text-2xl font-semibold text-gray-900 mt-12 mb-4">5. Contact us</h2>
           <p>
-            If you have any questions about this policy, contact us at <strong>hello@reacly.io</strong>.
+            If you have any questions about this policy, contact us at <strong>{SUPPORT_EMAIL}</strong>.
           </p>
         </div>
       </main>

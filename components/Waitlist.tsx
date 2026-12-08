@@ -3,6 +3,7 @@
 import { motion } from 'motion/react';
 import Link from 'next/link';
 import { usePostHog } from 'posthog-js/react';
+import { SIGN_UP_URL } from '@/lib/site';
 
 export default function Waitlist() {
   const posthog = usePostHog();
@@ -28,7 +29,7 @@ export default function Waitlist() {
           
           <div className="flex justify-center mb-4 relative z-10">
             <Link 
-              href={`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/sign-up`}
+              href={SIGN_UP_URL}
               onClick={() => posthog?.capture('clicked_get_started', { location: 'footer_cta' })}
               className="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-3.5 rounded-lg font-medium transition-transform hover:scale-105 active:scale-95 flex items-center justify-center min-w-[140px] shadow-sm text-lg"
             >

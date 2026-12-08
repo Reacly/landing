@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { SUPPORT_EMAIL } from '@/lib/site';
 
 export default function PricingFaq() {
   const faqs = [
@@ -19,7 +20,7 @@ export default function PricingFaq() {
     },
     {
       question: "Can I use Reacly on more than one website?",
-      answer: "Yes. Every plan includes one website, and extra sites are $6/month each with their own weekly AI audit. Email hello@reacly.io and I'll set them up for you."
+      answer: `Yes. Every plan includes one website, and extra sites are $6/month each with their own weekly AI audit. Email ${SUPPORT_EMAIL} and I'll set them up for you.`
     },
     {
       question: "How does the founding lifetime deal work?",

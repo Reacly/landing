@@ -1,6 +1,7 @@
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Metadata } from 'next';
+import { SUPPORT_EMAIL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -58,7 +59,7 @@ export default function Privacy() {
 
           <h2 className="text-2xl font-semibold text-gray-900 mt-12 mb-4">5. Contact Us</h2>
           <p>
-            If you have any questions about this Privacy Policy, please contact us at <strong>hello@reacly.io</strong>.
+            If you have any questions about this Privacy Policy, please contact us at <strong>{SUPPORT_EMAIL}</strong>.
           </p>
         </div>
       </main>

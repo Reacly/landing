@@ -1,0 +1,9 @@
+# Netlify builds Next.js automatically (OpenNext adapter); this only pins the basics.
+# Environment variables are set in the Netlify UI, never here.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"

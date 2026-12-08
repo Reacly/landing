@@ -5,6 +5,7 @@ import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { usePostHog } from 'posthog-js/react';
 import { useState } from 'react';
+import { SIGN_UP_URL } from '@/lib/site';
 
 // Same one-tap reasons the real widget shows for ratings of 1–3.
 const REASONS = ['💰 Pricing unclear', '🤔 Don’t get it', '🧩 Missing a feature', '🐛 Something broke', '👀 Just browsing'];
@@ -68,7 +69,7 @@ export default function Hero() {
           className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start"
         >
           <Link 
-            href={`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/sign-up`} 
+            href={SIGN_UP_URL} 
             onClick={() => posthog?.capture('clicked_get_started', { location: 'hero' })}
             className="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-3.5 rounded-lg font-medium transition-transform hover:scale-[1.02] active:scale-95 text-center text-lg shadow-sm"
           >

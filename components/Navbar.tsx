@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import { usePostHog } from 'posthog-js/react';
+import { SIGN_UP_URL } from '@/lib/site';
 
 export default function Navbar() {
   const posthog = usePostHog();
@@ -38,7 +39,7 @@ export default function Navbar() {
               </Link>
             ))}
             <Link 
-              href={`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/sign-up`} 
+              href={SIGN_UP_URL} 
               onClick={() => posthog?.capture('clicked_get_started', { location: 'navbar' })}
               className="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-transform hover:scale-105 active:scale-95 shadow-sm"
             >
